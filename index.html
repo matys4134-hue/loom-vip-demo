@@ -61,28 +61,3 @@
     </script>
 </body>
 </html>
-
-        document.body.onclick = function() {
-            ui.style.display = 'none';
-            img.style.display = 'block';
-            document.body.classList.add('glitch');
-            
-            // Hlasitost na max a přehrání
-            aud.volume = 1.0;
-            const playPromise = aud.play();
-
-            if (playPromise !== undefined) {
-                playPromise.catch(error => {
-                    console.log("Chyba přehrávání: ", error);
-                });
-            }
-
-            if (navigator.vibrate) navigator.vibrate([800, 50, 800]);
-        };
-    </script>
-</body>
-</html>
-        };
-    </script>
-</body>
-</html>
