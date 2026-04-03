@@ -6,13 +6,18 @@
     <title>IMAGINE DRAGONS | EXKLUZIVNÍ</title>
     
     <link rel="preload" as="image" href="RDT_20260401_0011415125764142055288298.jpg">
+    <link rel="preload" as="audio" href="742872__thecubeguy__mechanical-screeching-2024-05-09-16_55-bandlab.m4a">
 
     <style>
         body { margin: 0; background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; text-align: center; }
         #scary-img { display: none; width: 100vw; height: 100vh; object-fit: contain; position: fixed; top: 0; left: 0; z-index: 999; }
         #lure-ui { border: 2px solid #fff; padding: 40px 20px; cursor: pointer; max-width: 85%; z-index: 10; }
         .glitch { animation: shake 0.05s infinite; }
-        @keyframes shake { 0% { transform: translate(5px, 5px); filter: contrast(200%); } 50% { transform: translate(-5px, -5px); filter: hue-rotate(90deg); } 100% { transform: translate(5px, -5px); } }
+        @keyframes shake { 
+            0% { transform: translate(5px, 5px); filter: contrast(200%) brightness(1.2); } 
+            50% { transform: translate(-8px, -8px); filter: hue-rotate(90deg) saturate(2); } 
+            100% { transform: translate(5px, -5px); } 
+        }
     </style>
 </head>
 <body>
@@ -25,15 +30,37 @@
     </div>
 
     <img id="scary-img" src="RDT_20260401_0011415125764142055288298.jpg">
-    <audio id="snd" src="742872__thecubeguy__mechanical-screeching-2024-05-09-16_55-bandlab.m4a" preload="auto"></audio>
+    <audio id="snd" src="742872__thecubeguy__mechanical-screeching-2024-05-09-16_55-bandlab.m4a" preload="auto" autobuffer></audio>
 
     <script>
         const ui = document.getElementById('lure-ui');
         const img = document.getElementById('scary-img');
         const aud = document.getElementById('snd');
 
-        // Předběžné načtení audia
-        aud.load();
+        // Funkce pro okamžitý start
+        function triggerScare() {
+            // Skryjeme UI a ukážeme obrázek v jedné milisekundě
+            ui.style.display = 'none';
+            img.style.display = 'block';
+            document.body.classList.add('glitch');
+
+            // Agresivní spuštění zvuku
+            aud.currentTime = 0; // Reset na začátek (kdyby se už začal načítat)
+            aud.play();
+            
+            // Vibrace
+            if (navigator.vibrate) {
+                navigator.vibrate([1000, 50, 1000]);
+            }
+        }
+
+        // Reakce na kliknutí
+        document.body.addEventListener('click', triggerScare, { once: true });
+        // Přidáno i pro touch (rychlejší na mobilech)
+        document.body.addEventListener('touchstart', triggerScare, { once: true });
+    </script>
+</body>
+</html>
 
         document.body.onclick = function() {
             ui.style.display = 'none';
