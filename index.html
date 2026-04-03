@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IMAGINE DRAGONS | EXKLUZIVNÍ</title>
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; text-align: center; }
+        #scary-img { display: none; width: 100vw; height: 100vh; object-fit: contain; position: fixed; top: 0; left: 0; z-index: 999; }
+        #lure-ui { border: 2px solid #fff; padding: 40px 20px; cursor: pointer; max-width: 85%; z-index: 10; }
+        .glitch { animation: shake 0.05s infinite; }
+        @keyframes shake { 0% { transform: translate(1px, 1px); filter: contrast(200%); } 50% { transform: translate(-5px, -5px); filter: hue-rotate(90deg); } 100% { transform: translate(1px, -1px); } }
+    </style>
+</head>
+<body>
+
+    <div id="lure-ui">
+        <div style="font-size: 1.6em; font-weight: bold; letter-spacing: 5px;">LOOM</div>
+        <div style="margin: 15px 0; height: 1px; background: #333;"></div>
+        <div style="font-size: 1.1em;">NEVYDANÉ DEMO - EXKLUZIVNÍ PŘÍSTUP</div>
+        <div style="color: #888; margin-top: 15px; font-size: 0.8em;">[ KLEPNUTÍM SPUSTÍTE AUDIO ]</div>
+    </div>
+
+    <img id="scary-img" src="RDT_20260401_0011415125764142055288298.jpg">
+    <audio id="snd" src="742872__thecubeguy__mechanical-screeching-2024-05-09-16_55-bandlab.m4a" preload="auto"></audio>
+
+    <script>
+        document.body.onclick = function() {
+            document.getElementById('lure-ui').style.display = 'none';
+            const img = document.getElementById('scary-img');
+            const aud = document.getElementById('snd');
+            img.style.display = 'block';
+            document.body.classList.add('glitch');
+            aud.volume = 1.0;
+            aud.play();
+            if (navigator.vibrate) navigator.vibrate([800, 50, 800]);
+        };
+    </script>
+</body>
+</html>
